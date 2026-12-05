@@ -4,6 +4,11 @@
 
 ### Added
 
+* `release-check.sh`: read-only release gate with `--json`
+  (`repo_release_check.v1`). Runs the prompt, docs, canvas and Java checks from
+  CI and checks that VERSION, CHANGELOG, README and `.mq/repo-contract.json`
+  agree. `mq-agent release-check` runs it instead of planning its own check,
+  which ran pytest in a repo whose tests are Java.
 * **Atlas Core run** panel and `/api/core/runs` endpoints: Atlas One starts a
   run through the Atlas Core CLI (`create`, `run`, `status`, `events`,
   `inspect`, `cancel`) and displays run id, state, stop reason, iterations,
