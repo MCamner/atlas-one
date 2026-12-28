@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify atlas-one"
+  short_description: "Verifiera atlas-one genom isolerad körning"
+  default_prompt: "Använd $verifier-atlas-one för att verifiera ändringen med riktig körning och rapportera evidens."

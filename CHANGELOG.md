@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+* Add `verifier-atlas-one`, a shared Codex/Claude skill for isolated runtime verification.
+
 ### Added
 
 * `release-check.sh`: read-only release gate with `--json`
