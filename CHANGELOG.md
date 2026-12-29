@@ -32,6 +32,14 @@
 * `.github/workflows/java.yml` compiles `src/` and `tests/` and runs
   `CoreRunHandlerTest` and `CoreContractTest` on changes to either.
 
+### Security
+
+* `/api/execute` and `/api/decide` refuse a POST from a foreign `Origin` (403)
+  and one without `Content-Type: application/json` (415), as `/api/core/runs`
+  does. Any page open in the browser could start mq-agent or record a decision
+  while the Java backend was running. Neither endpoint grants a cross-origin
+  preflight any more. `tests/AgentEndpointsTest.java` checks both.
+
 ## [1.5.0] - 2026-07-02
 
 ### Added

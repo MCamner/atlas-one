@@ -151,21 +151,23 @@ public class AtlasServer {
     }
 
     static class ExecuteHandler implements HttpHandler {
-        private static final String MQ_AGENT_BIN = resolveMqAgentBin();
+        private final String mqAgentBin;
+
+        ExecuteHandler() {
+            this(resolveMqAgentBin());
+        }
+
+        ExecuteHandler(String mqAgentBin) {
+            this.mqAgentBin = mqAgentBin;
+        }
 
         @Override
         public void handle(HttpExchange exchange) throws IOException {
-            if ("OPTIONS".equals(exchange.getRequestMethod())) {
-                exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
-                exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "POST, OPTIONS");
-                exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
-                exchange.sendResponseHeaders(204, -1);
-                return;
-            }
             if (!"POST".equals(exchange.getRequestMethod())) {
                 exchange.sendResponseHeaders(405, -1);
                 return;
             }
+            if (!CoreRunHandler.allowed(exchange, true)) return;
 
             String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
             String goal = extractJsonString(body, "goal");
@@ -218,15 +220,15 @@ public class AtlasServer {
         private List<String> buildCommand(String goal, String mode, String path) {
             switch (mode) {
                 case "architect":
-                    return Arrays.asList(MQ_AGENT_BIN, "review", "repo", path, "--architecture", "--json");
+                    return Arrays.asList(mqAgentBin, "review", "repo", path, "--architecture", "--json");
                 case "review":
-                    return Arrays.asList(MQ_AGENT_BIN, "review", "repo", path, "--json");
+                    return Arrays.asList(mqAgentBin, "review", "repo", path, "--json");
                 case "debug":
-                    return Arrays.asList(MQ_AGENT_BIN, "audit", path, "--dry-run", "--json");
+                    return Arrays.asList(mqAgentBin, "audit", path, "--dry-run", "--json");
                 case "research":
-                    return Arrays.asList(MQ_AGENT_BIN, "signal", path, "--json");
+                    return Arrays.asList(mqAgentBin, "signal", path, "--json");
                 default:
-                    return Arrays.asList(MQ_AGENT_BIN, "plan", goal, "--json");
+                    return Arrays.asList(mqAgentBin, "plan", goal, "--json");
             }
         }
 
@@ -265,21 +267,23 @@ public class AtlasServer {
     }
 
     static class DecideHandler implements HttpHandler {
-        private static final String MQ_AGENT_BIN = resolveMqAgentBin();
+        private final String mqAgentBin;
+
+        DecideHandler() {
+            this(resolveMqAgentBin());
+        }
+
+        DecideHandler(String mqAgentBin) {
+            this.mqAgentBin = mqAgentBin;
+        }
 
         @Override
         public void handle(HttpExchange exchange) throws IOException {
-            if ("OPTIONS".equals(exchange.getRequestMethod())) {
-                exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
-                exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "POST, OPTIONS");
-                exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
-                exchange.sendResponseHeaders(204, -1);
-                return;
-            }
             if (!"POST".equals(exchange.getRequestMethod())) {
                 exchange.sendResponseHeaders(405, -1);
                 return;
             }
+            if (!CoreRunHandler.allowed(exchange, true)) return;
 
             String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
             String title        = extractJsonString(body, "title");
@@ -294,7 +298,7 @@ public class AtlasServer {
             }
 
             List<String> cmd = new ArrayList<>(Arrays.asList(
-                MQ_AGENT_BIN, "decide", title,
+                mqAgentBin, "decide", title,
                 "--context",  context.isEmpty()   ? "No context provided" : context,
                 "--decision", decision.isEmpty()  ? "No decision recorded" : decision,
                 "--rationale", rationale.isEmpty() ? "No rationale provided" : rationale,
