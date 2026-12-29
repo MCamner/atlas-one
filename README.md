@@ -317,7 +317,7 @@ Or as a macOS app bundle:
 ## Roadmap
 
 Current: **v1.5.0** shipped. Next: **v2.0.0 — Atlas as a full local
-prompt/workflow studio** (direction; not yet scoped). See
+prompt/workflow studio** (scoped, not yet started). See
 [ROADMAP.md](ROADMAP.md) for the full release map.
 
 ---
