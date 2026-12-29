@@ -150,6 +150,13 @@ public class AtlasServer {
         }
     }
 
+    /**
+     * Legacy / deprecated: runs mq-agent as its own loop, beside Atlas Core.
+     * The UI no longer calls it — Atlas One runs Core (/api/core/runs), and
+     * mq-agent is to be reached through a Core adapter instead. Kept only so
+     * existing local scripts do not break; responses carry a Deprecation
+     * header.
+     */
     static class ExecuteHandler implements HttpHandler {
         private final String mqAgentBin;
 
@@ -167,6 +174,7 @@ public class AtlasServer {
                 exchange.sendResponseHeaders(405, -1);
                 return;
             }
+            exchange.getResponseHeaders().set("Deprecation", "true");
             if (!CoreRunHandler.allowed(exchange, true)) return;
 
             String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
