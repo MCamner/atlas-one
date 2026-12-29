@@ -67,6 +67,7 @@ say "--- Java (java.yml) ---"
 if run_out="$(javac -d "$CLASSES" src/*.java tests/*.java 2>&1)"; then
   ok "javac src/ tests/"
   run "CoreRunHandlerTest" java -cp "$CLASSES" CoreRunHandlerTest
+  run "AgentEndpointsTest" java -cp "$CLASSES" AgentEndpointsTest
   run "CoreContractTest" java -cp "$CLASSES" CoreContractTest
 else
   fail "javac src/ tests/"

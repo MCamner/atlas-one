@@ -35,6 +35,9 @@ jobs:
       - name: Core bridge test
         run: java -cp out CoreRunHandlerTest
 
+      - name: Agent endpoint origin test
+        run: java -cp out AgentEndpointsTest
+
       # Mock Core from tests/fixtures/core. CoreSmoke needs a real Core
       # and runs locally only.
       - name: Core contract test

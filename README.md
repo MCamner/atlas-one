@@ -188,7 +188,10 @@ atlas-one/
   * `/api/prompts`
   * `/api/health`
   * `/api/execute` — routes goal → mq-agent CLI command
+  * `/api/decide` — saves a decision through mq-agent
   * `/api/core/runs` — runs a task through Atlas Core (see below)
+* The endpoints that start a program refuse a `POST` from another origin (`403`)
+  or without `Content-Type: application/json` (`415`)
 
 ### Frontend
 
@@ -225,6 +228,7 @@ Tests, after `javac -d out src/*.java tests/*.java`:
 | Command | Checks | CI |
 | --- | --- | --- |
 | `java -cp out CoreRunHandlerTest` | the `415`/`403` refusals and the strict JSON decoding, against a fake `atlas` | yes |
+| `java -cp out AgentEndpointsTest` | `/api/execute` and `/api/decide` give the same refusals and do not start a fake `mq-agent`, while Atlas One's own page and `curl` still can | yes |
 | `java -cp out CoreContractTest` | every endpoint relays Core's document and exit code unchanged, including a run that did not pass and a run with no document, against a mock Core that prints `tests/fixtures/core` | yes |
 | `java -cp out CoreSmoke` | a run on a one-file repository through a real Core: each answer equals what the `atlas` CLI prints, Core read `README.md` with its real SHA-256, and the schema tags match the fixtures | no, needs Core (`ATLAS_BIN` or `atlas` on `PATH`) |
 
