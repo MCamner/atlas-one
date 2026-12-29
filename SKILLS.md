@@ -17,3 +17,7 @@ skills/prompt-pack-maintainer/SKILL.md
 Use this when changing `docs/prompts/`, `docs/PROMPT_LIBRARY.md`, `docs/MODES.md`,
 `docs/ROUTING.md`, `docs/EXAMPLES.md`, `docs/prompts.json` or prompt-pack
 exports.
+
+## Runtime verification
+
+* [verifier-atlas-one](skills/verifier-atlas-one/SKILL.md): verify this checkout through isolated runtime execution, with shared Codex and Claude discovery.

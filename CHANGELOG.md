@@ -2,8 +2,15 @@
 
 ## [Unreleased]
 
+* Add `verifier-atlas-one`, a shared Codex/Claude skill for isolated runtime verification.
+
 ### Added
 
+* `release-check.sh`: read-only release gate with `--json`
+  (`repo_release_check.v1`). Runs the prompt, docs, canvas and Java checks from
+  CI and checks that VERSION, CHANGELOG, README and `.mq/repo-contract.json`
+  agree. `mq-agent release-check` runs it instead of planning its own check,
+  which ran pytest in a repo whose tests are Java.
 * **Atlas Core run** panel and `/api/core/runs` endpoints: Atlas One starts a
   run through the Atlas Core CLI (`create`, `run`, `status`, `events`,
   `inspect`, `cancel`) and displays run id, state, stop reason, iterations,
@@ -16,6 +23,22 @@
   (415) and one from a foreign `Origin` (403), and decodes its body as strict
   JSON, so a typed newline reaches Core as a newline. `tests/CoreRunHandlerTest.java`
   checks both against a fake `atlas`.
+* `tests/CoreContractTest.java`: every `/api/core` endpoint against a mock
+  Core that prints documents captured from a real Core run
+  (`tests/fixtures/core`). The answers must be Core's documents and exit codes
+  unchanged, including a run that did not pass.
+* `tests/CoreSmoke.java`: a local smoke test from Atlas One to a real Core.
+  Not run in CI.
+* `.github/workflows/java.yml` compiles `src/` and `tests/` and runs
+  `CoreRunHandlerTest` and `CoreContractTest` on changes to either.
+
+### Security
+
+* `/api/execute` and `/api/decide` refuse a POST from a foreign `Origin` (403)
+  and one without `Content-Type: application/json` (415), as `/api/core/runs`
+  does. Any page open in the browser could start mq-agent or record a decision
+  while the Java backend was running. Neither endpoint grants a cross-origin
+  preflight any more. `tests/AgentEndpointsTest.java` checks both.
 
 ### Deprecated
 

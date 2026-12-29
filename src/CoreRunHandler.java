@@ -64,7 +64,7 @@ class CoreRunHandler implements HttpHandler {
      * carries one must be Atlas One's own; a request without one (curl, a
      * test) is not from a web page.
      */
-    private static boolean allowed(HttpExchange exchange, boolean needsJson) throws IOException {
+    static boolean allowed(HttpExchange exchange, boolean needsJson) throws IOException {
         String origin = exchange.getRequestHeaders().getFirst("Origin");
         if (origin != null) {
             String host = exchange.getRequestHeaders().getFirst("Host");
